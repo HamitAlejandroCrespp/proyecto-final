@@ -1,0 +1,31 @@
+int main() {
+string nombres[MAX];
+string tipos[MAX];
+double generacion[MAX];
+int cantidad = 0;
+int opcion;
+double tarifaBs = 0.85; // Tarifa aproximada en Bolivianos por kWh
+do {
+mostrarMenu();
+cin >> opcion;
+switch (opcion) {
+case 1:
+registrarFuente(nombres, tipos, generacion, cantidad);
+break;
+case 2:
+mostrarRegistros(nombres, tipos, generacion, cantidad);
+break;
+case 3:
+generarReporteDecisiones(nombres, tipos, generacion, cantidad,
+tarifaBs);
+break;
+case 4:
+cout << "\nSaliendo de EcoMonitor. Gracias por usar el
+sistema.\n";
+break;
+default:
+cout << "\nOpcion no valida. Intente nuevamente.\n";
+}
+} while (opcion != 4);
+return 0;
+}
