@@ -1,0 +1,45 @@
+// Desarrollo de funciones
+void mostrarMenu() {
+cout << "\n=============================================\n";
+cout << " ECOMONITOR - ENERGIAS SOSTENIBLES UPSA\n";
+cout << "=============================================\n";
+cout << "1. Registrar fuente de energia renovable\n";
+cout << "2. Mostrar fuentes registradas y rendimiento\n";
+cout << "3. Generar reporte de ahorro y decisiones\n";
+cout << "4. Salir\n";
+cout << "Seleccione una opcion: ";
+}
+void registrarFuente(string nombres[], string tipos[], double generacion[], int
+&cantidad) {
+if (cantidad >= MAX) {
+cout << "\nError: Se alcanzo el limite maximo de registros.\n";
+return;
+}
+cin.ignore(1000, '\n'); // Limpia el buffer para leer textos con espacios
+cout << "\n--- Registro de Fuente #" << (cantidad + 1) << " ---\n";
+cout << "Nombre del equipo (ej. Panel Techo A): ";
+getline(cin, nombres[cantidad]);
+cout << "Tipo de energia (Solar, Eolica, Biomasa): ";
+getline(cin, tipos[cantidad]);
+cout << "Energia generada en el mes (kWh): ";
+cin >> generacion[cantidad];
+while (generacion[cantidad] < 0) {
+cout << "Valor invalido. Ingrese un numero positivo de kWh: ";
+cin >> generacion[cantidad];
+}
+cantidad++; // Actualiza el contador original usando paso por referencia (&)
+cout << "Fuente registrada correctamente.\n";
+}
+void mostrarRegistros(string nombres[], string tipos[], double generacion[], int
+cantidad) {
+if (cantidad == 0) {
+cout << "\nNo existen fuentes registradas todavia.\n";
+return;
+}
+cout << "\n--- LISTADO DE FUENTES REGISTRADAS ---\n";
+for (int i = 0; i < cantidad; i++) {
+char categoria;
+if (generacion[i] >= 100.0) {
+categoria = 'A'; // Alto rendimiento
+} else if (generacion[i] >= 50.0) {
+categoria = 'M'; // Rendimiento medio
